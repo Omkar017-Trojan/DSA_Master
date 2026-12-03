@@ -1,0 +1,20 @@
+{
+  "type": "web_service",
+  "name": "dsa-master-server",
+  "repo": {
+    "url": "https://github.com/Omkar017-Trojan/DSA_Master",
+    "branch": "main",
+    "rootDirectory": "server"
+  },
+  "env": "node",
+  "buildCommand": "cd server && npm install && npm run seed",
+  "startCommand": "cd server && npm start",
+  "envVars": {
+    "NODE_ENV": "production",
+    "PORT": "10000",
+    "MONGODB_URI": "mongodb://shinolikaromkar_db_user:Trojan@ac-c30fwu5-shard-00-00.ieykut5.mongodb.net:27017,ac-c30fwu5-shard-00-01.ieykut5.mongodb.net:27017,ac-c30fwu5-shard-00-02.ieykut5.mongodb.net:27017/?ssl=true&replicaSet=atlas-135e09-shard-0&authSource=admin",
+    "JWT_SECRET": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0.KMUFsIDTnFmyG3nMiGM6H9FNFUROf3wh7SmqJp-QV30",
+    "JWT_LIFETIME": "7d"
+  },
+  "autoDeploy": true
+}

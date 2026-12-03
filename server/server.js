@@ -1,3 +1,9 @@
+// Crypto polyfill for Node.js 18 compatibility
+const crypto = require('crypto');
+if (!globalThis.crypto) {
+  globalThis.crypto = crypto;
+}
+
 const app = require('./src/app');
 const connectDB = require('./src/config/db');
 require('dotenv').config();
