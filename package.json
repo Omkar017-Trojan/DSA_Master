@@ -1,0 +1,12 @@
+{
+  "name": "dsa-master",
+  "version": "1.0.0",
+  "description": "Full-stack DSA learning platform",
+  "scripts": {
+    "deploy:render": "node deploy/render-deploy.js",
+    "deploy:render:test": "node -e \"console.log('Render API deployment script ready')\""
+  },
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  }
+}
