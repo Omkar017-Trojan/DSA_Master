@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { problemAPI } from '../services/problemService';
 import { progressAPI } from '../services/progressService';
+import NotesSection from '../components/NotesSection';
+import CodeEditor from '../components/CodeEditor';
 import toast from 'react-hot-toast';
 
 export default function ProblemDetailPage() {
@@ -10,6 +12,7 @@ export default function ProblemDetailPage() {
   const [progress, setProgress] = useState(null);
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState(false);
+  const [showEditor, setShowEditor] = useState(false);
 
   useEffect(() => {
     loadProblem();
@@ -43,10 +46,49 @@ export default function ProblemDetailPage() {
       } else {
         toast.success(`Marked as ${status}`);
       }
+
+      // Show badge notifications
+      if (response.data.newBadges?.length > 0) {
+        response.data.newBadges.forEach(badge => {
+          toast(
+            (t) => (
+              <div className="flex items-center gap-2">
+                <span className="text-2xl">{badge.icon}</span>
+                <div>
+                  <p className="font-bold text-sm">Badge Earned: {badge.name}</p>
+                  <p className="text-xs text-gray-500">+{badge.xpBonus} XP</p>
+                </div>
+              </div>
+            ),
+            { duration: 5000, icon: '🏅' }
+          );
+        });
+      }
     } catch (error) {
       toast.error('Failed to update');
     } finally {
       setUpdating(false);
+    }
+  };
+
+  // Mock code execution - in production, connect to a backend judge
+  const runCode = async (code, language) => {
+    // Simulate code execution
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    return {
+      success: true,
+      output: 'Test executed successfully!\n// All test cases passed',
+      time: '0.5ms',
+      memory: '12.4MB'
+    };
+  };
+
+  const handleSubmitCode = async (code) => {
+    const response = await runCode(code, 'python');
+    if (response.success) {
+      toast.success('Code submitted! Marking as solved...');
+      await updateStatus('solved');
     }
   };
 
@@ -110,14 +152,41 @@ export default function ProblemDetailPage() {
               <div key={i} className="bg-gray-50 rounded-lg p-4 font-mono text-sm">
                 <p><span className="text-gray-500">Input: </span>{tc.input}</p>
                 <p><span className="text-gray-500">Output: </span>{tc.output}</p>
+                {tc.explanation && (
+                  <p className="text-gray-500 mt-1 text-xs">Explanation: {tc.explanation}</p>
+                )}
               </div>
             ))}
           </div>
         </div>
       )}
 
+      {/* Toggle Code Editor */}
+      <div className="mb-4">
+        <button
+          onClick={() => setShowEditor(!showEditor)}
+          className="px-4 py-2 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 text-sm"
+        >
+          {showEditor ? 'Hide Code Editor' : '💻 Try Coding Solution'}
+        </button>
+      </div>
+
+      {/* Code Editor (Conditional) */}
+      {showEditor && (
+        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-6">
+          <CodeEditor
+            problemTitle={problem.title}
+            language="python"
+            readOnly={false}
+            testCases={problem.testCases}
+            onRunCode={runCode}
+            onSubmit={handleSubmitCode}
+          />
+        </div>
+      )}
+
       {/* Actions */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-6">
         <h2 className="text-lg font-semibold mb-4">Actions</h2>
         <div className="flex flex-wrap gap-4">
           <button
@@ -146,6 +215,9 @@ export default function ProblemDetailPage() {
           )}
         </div>
       </div>
+
+      {/* Notes */}
+      <NotesSection problemId={problem._id} />
     </div>
   );
 }

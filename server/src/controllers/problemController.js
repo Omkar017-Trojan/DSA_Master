@@ -1,4 +1,5 @@
 const Problem = require('../models/Problem');
+const UserProgress = require('../models/UserProgress');
 
 // @desc    Get all problems
 // @route   GET /api/problems
@@ -24,6 +25,39 @@ const getProblems = async (req, res) => {
       count: problems.length,
       data: problems
     });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+// @desc    Get daily challenge problem
+// @route   GET /api/problems/daily
+const getDailyChallenge = async (req, res) => {
+  try {
+    const userId = req.user.id;
+    // Find problems already solved by user
+    const solvedProgress = await UserProgress.find({ user: userId, status: 'solved' }).select('problem');
+    const solvedProblemIds = solvedProgress.map(p => p.problem);
+
+    // Find unsolved problems
+    let unsolved = await Problem.find({ _id: { $nin: solvedProblemIds } }).select('-testCases');
+    if (unsolved.length === 0) {
+      // Fallback to any problem if all solved
+      unsolved = await Problem.find().select('-testCases');
+    }
+
+    // Pick deterministic daily problem based on date (YYYY-MM-DD) and user ID
+    const todayStr = new Date().toISOString().split('T')[0];
+    let hash = 0;
+    const seedStr = todayStr + userId.toString();
+    for (let i = 0; i < seedStr.length; i++) {
+      hash = ((hash << 5) - hash) + seedStr.charCodeAt(i);
+      hash |= 0;
+    }
+    const index = Math.abs(hash) % unsolved.length;
+    const dailyProblem = unsolved[index];
+
+    res.json({ success: true, data: dailyProblem });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }
@@ -69,4 +103,4 @@ const createProblem = async (req, res) => {
   }
 };
 
-module.exports = { getProblems, getProblem, createProblem };
+module.exports = { getProblems, getDailyChallenge, getProblem, createProblem };

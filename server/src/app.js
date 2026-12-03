@@ -27,6 +27,10 @@ const streakRoutes = require('./routes/streakRoutes');
 const noteRoutes = require('./routes/noteRoutes');
 const planRoutes = require('./routes/planRoutes');
 const groupRoutes = require('./routes/groupRoutes');
+const badgeRoutes = require('./routes/badgeRoutes');
+const conceptRoutes = require('./routes/conceptRoutes');
+const dailyChallengeRoutes = require('./routes/dailyChallengeRoutes');
+const cardRoutes = require('./routes/cardRoutes');
 
 // Health check
 app.get('/api/health', (req, res) => {
@@ -41,6 +45,10 @@ app.use('/api/streaks', streakRoutes);
 app.use('/api/notes', noteRoutes);
 app.use('/api/plans', planRoutes);
 app.use('/api/groups', groupRoutes);
+app.use('/api/badges', badgeRoutes);
+app.use('/api/concepts', conceptRoutes);
+app.use('/api/daily', dailyChallengeRoutes);
+app.use('/api/users', cardRoutes);
 
 // 404 handler - catches any request to undefined routes
 app.use((req, res) => {

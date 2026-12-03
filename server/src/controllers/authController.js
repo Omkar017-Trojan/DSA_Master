@@ -119,4 +119,22 @@ const getMe = async (req, res) => {
   }
 };
 
-module.exports = { register, login, getMe };
+// @desc    Get global leaderboard
+// @route   GET /api/auth/leaderboard
+const getLeaderboard = async (req, res) => {
+  try {
+    const users = await User.find()
+      .select('name xp level maxStreak createdAt')
+      .sort({ xp: -1, level: -1 })
+      .limit(20);
+
+    res.json({
+      success: true,
+      data: users
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+module.exports = { register, login, getMe, getLeaderboard };
