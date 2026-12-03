@@ -86,7 +86,7 @@ function Layout({ children }) {
           
           <button
             onClick={logout}
-            className="w-full px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg text-left"
+            className="w-full px-4 py-2 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg text-left"
           >
             Logout
           </button>

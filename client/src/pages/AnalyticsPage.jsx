@@ -97,12 +97,12 @@ export default function AnalyticsPage() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
-      <h1 className="text-2xl font-bold mb-6">Analytics Dashboard</h1>
+      <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Analytics Dashboard</h1>
 
       {loading ? (
         <div className="grid grid-cols-1 LG:grid-cols-2 gap-6">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 h-64 animate-pulse" />
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 h-64 animate-pulse" />
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 h-64 animate-pulse" />
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 h-64 animate-pulse" />
         </div>
       ) : (
         <div className="space-y-6">
@@ -117,48 +117,48 @@ export default function AnalyticsPage() {
               />
             </div>
             <div className="space-y-4">
-              <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-                <h3 className="font-bold text-lg mb-3">Key Stats</h3>
+              <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+                <h3 className="font-bold text-lg mb-3 text-gray-900 dark:text-white">Key Stats</h3>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="text-center">
-                    <p className="text-2xl font-bold text-indigo-600">{totalSolved}</p>
-                    <p className="text-xs text-gray-500">Problems Solved</p>
+                    <p className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">{totalSolved}</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Problems Solved</p>
                   </div>
                   <div className="text-center">
-                    <p className="text-2xl font-bold text-orange-600">{user?.maxStreak || 0}</p>
-                    <p className="text-xs text-gray-500">Max Streak</p>
+                    <p className="text-2xl font-bold text-orange-600 dark:text-orange-400">{user?.maxStreak || 0}</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Max Streak</p>
                   </div>
                   <div className="text-center">
                     <p className="text-2xl font-bold text-green-600">{stats?.byDifficulty?.easy || 0}</p>
-                    <p className="text-xs text-gray-500">Easy Solved</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Easy Solved</p>
                   </div>
                   <div className="text-center">
                     <p className="text-2xl font-bold text-yellow-600">{stats?.byDifficulty?.medium || 0}</p>
-                    <p className="text-xs text-gray-500">Medium Solved</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Medium Solved</p>
                   </div>
                   <div className="text-center">
                     <p className="text-2xl font-bold text-red-600">{stats?.byDifficulty?.hard || 0}</p>
-                    <p className="text-xs text-gray-500">Hard Solved</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Hard Solved</p>
                   </div>
                   <div className="text-center">
-                    <p className="text-2xl font-bold text-purple-600">{user?.level || 1}</p>
-                    <p className="text-xs text-gray-500">Current Level</p>
+                    <p className="text-2xl font-bold text-purple-600 dark:text-purple-400">{user?.level || 1}</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Current Level</p>
                   </div>
                 </div>
               </div>
 
               {/* Recommendations */}
-              <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-                <h3 className="font-bold text-lg mb-3">💡 Your Recommendations</h3>
+              <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+                <h3 className="font-bold text-lg mb-3 text-gray-900 dark:text-white">💡 Your Recommendations</h3>
                 <div className="space-y-2">
                   {recommendations.length > 0 ? (
                     recommendations.map((rec, idx) => (
-                      <div key={idx} className="p-3 rounded-lg bg-gray-50 border-l-4 border-indigo-500">
-                        <p className="text-sm text-gray-700">{rec.message}</p>
+                      <div key={idx} className="p-3 rounded-lg bg-gray-50 dark:bg-gray-700 border-l-4 border-indigo-500">
+                        <p className="text-sm text-gray-700 dark:text-gray-200">{rec.message}</p>
                       </div>
                     ))
                   ) : (
-                    <p className="text-sm text-gray-500">Keep up the great work! No specific recommendations at the moment.</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">Keep up the great work! No specific recommendations at the moment.</p>
                   )}
                 </div>
               </div>
@@ -167,16 +167,16 @@ export default function AnalyticsPage() {
 
           {/* Topic Mastery Details */}
           {stats?.topicMastery && (
-            <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-              <h3 className="font-bold text-lg mb-4">Topic Mastery Breakdown</h3>
+            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+              <h3 className="font-bold text-lg mb-4 text-gray-900 dark:text-white">Topic Mastery Breakdown</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {stats.topicMastery.map(topic => (
-                  <div key={topic.topic} className="p-4 rounded-lg bg-gray-50">
+                  <div key={topic.topic} className="p-4 rounded-lg bg-gray-50 dark:bg-gray-700">
                     <div className="flex justify-between items-center mb-2">
-                      <span className="font-medium capitalize text-sm">
+                      <span className="font-medium capitalize text-sm text-gray-900 dark:text-white">
                         {topic.topic.replace('-', ' ')}
                       </span>
-                      <span className="text-xs text-gray-500">
+                      <span className="text-xs text-gray-500 dark:text-gray-400">
                         {topic.solved}/{topic.total}
                       </span>
                     </div>
@@ -189,7 +189,7 @@ export default function AnalyticsPage() {
                         style={{ width: `${topic.percentage}%` }}
                       />
                     </div>
-                    <div className="text-xs text-gray-400">
+                    <div className="text-xs text-gray-400 dark:text-gray-400">
                       {topic.percentage}% complete
                     </div>
                   </div>
