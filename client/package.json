@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "lint": "oxlint",
-    "preview": "vite preview"
+    "build": "vite build --mode production",
+    "preview": "vite preview",
+    "serve": "npx serve -s dist -l 10001",
+    "start": "npm run build && npx serve -s dist -l 10001"
   },
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",
