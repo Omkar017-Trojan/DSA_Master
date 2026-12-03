@@ -1,2 +1,0 @@
-# PowerShell script to commit and push changes
-Start-Process powershell -ArgumentList "-Command", "cd 'C:\Users\Omkar_Shinolikar\Documents\CODING\dsa-master' ; git add -A ; git commit -m 'Fix: Add crypto polyfill for Node.js 18 compatibility' ; git push -u origin main" -Wait
