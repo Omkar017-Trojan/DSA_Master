@@ -1,13 +1,24 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
+const fs = require('fs');
 const path = require('path');
 
 const app = express();
 
+const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
 // Middleware
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173',
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error('Not allowed by CORS'));
+  },
   credentials: true
 }));
 app.use(express.json());
@@ -16,18 +27,6 @@ app.use(express.urlencoded({ extended: true }));
 // Health check endpoint (add this early!)
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'Backend is running', timestamp: new Date().toISOString() });
-});
-
-// Root redirect
-app.get('/', (req, res) => {
-  res.json({ 
-    success: true, 
-    message: 'DSA Master API is running!',
-    endpoints: {
-      auth: '/api/auth/login, /api/auth/register',
-      health: '/api/health'
-    }
-  });
 });
 
 // API Routes FIRST (before static file serving)
@@ -55,24 +54,41 @@ app.use('/api/concepts', conceptRoutes);
 app.use('/api/daily', dailyChallengeRoutes);
 app.use('/api/users', cardRoutes);
 
-// *** CRITICAL: Serve React Frontend in Production ***
+// Return JSON 404 for unknown API routes before any SPA fallback
+app.use('/api', (req, res) => {
+  res.status(404).json({
+    success: false,
+    message: `Route ${req.originalUrl} not found`
+  });
+});
+
+// Serve React Frontend in Production when a built client exists
 const clientPath = path.join(__dirname, '../../client/dist');
-if (process.env.NODE_ENV === 'production') {
-  // Serve static React build files
+const clientIndexPath = path.join(clientPath, 'index.html');
+if (process.env.NODE_ENV === 'production' && fs.existsSync(clientIndexPath)) {
   app.use(express.static(clientPath));
-  
-  // All unmatched requests serve index.html (for React Router)
+
   app.get('*', (req, res) => {
-    res.sendFile(path.join(clientPath, 'index.html'));
+    res.sendFile(clientIndexPath);
+  });
+} else {
+  app.get('/', (req, res) => {
+    res.json({
+      success: true,
+      message: 'DSA Master API is running!',
+      endpoints: {
+        auth: '/api/auth/login, /api/auth/register',
+        health: '/api/health'
+      }
+    });
   });
 }
 
-// 404 handler (only reached in non-production or if files missing)
+// 404 handler
 app.use((req, res) => {
   res.status(404).json({
     success: false,
-    message: `Route ${req.path} not found`,
-    note: 'Check if NODE_ENV is set to production for React frontend'
+    message: `Route ${req.path} not found`
   });
 });
 

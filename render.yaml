@@ -15,6 +15,8 @@ services:
         value: <your-jwt-secret>
       - key: JWT_LIFETIME
         value: 7d
+      - key: CLIENT_URL
+        value: https://dsa-master-client.onrender.com
       - key: CLOUDINARY_CLOUD_NAME
         value: <your-cloudinary-cloud-name>
       - key: CLOUDINARY_API_KEY
@@ -27,7 +29,7 @@ services:
     name: dsa-master-client
     env: node
     buildCommand: cd client && npm install && npm run build
-    startCommand: npx serve -s dist -l 10001
+    startCommand: cd client && npx --yes serve -s dist -l ${PORT:-10001}
     envVars:
       - key: VITE_API_URL
         value: https://dsa-master-server.onrender.com
