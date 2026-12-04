@@ -6,20 +6,37 @@ const path = require('path');
 
 const app = express();
 
-const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
-  .split(',')
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+// CORS configuration - allow all origins for Render deployment
+const allowedOrigins = [
+  process.env.CLIENT_URL,
+  'https://dsa-master-client.onrender.com',  // Frontend service
+  'https://dsa-master.onrender.com',         // Unified service
+  'http://localhost:5173',                   // Local development
+  'http://localhost:3000',                   // Alternative dev port
+  'http://127.0.0.1:5173'                    // Alternative localhost
+].filter(Boolean);
 
 // Middleware
 app.use(cors({
   origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) {
+    // Allow requests with no origin (mobile apps, curl, etc.)
+    if (!origin) return callback(null, true);
+    
+    if (allowedOrigins.includes(origin)) {
       return callback(null, true);
     }
+    
+    // In production, allow all Render domains for flexibility
+    if (process.env.NODE_ENV === 'production' && origin.includes('onrender.com')) {
+      return callback(null, true);
+    }
+    
+    console.log('CORS blocked origin:', origin);
     return callback(new Error('Not allowed by CORS'));
   },
-  credentials: true
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
