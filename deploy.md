@@ -1,18 +1,39 @@
-# 📦 DSA Master - Deployment Guide
+# 🚀 DSA Master - Render Deployment Guide
 
-## Quick Deploy to Render
+## 🎯 **Unified Deployment Strategy**
 
-### 1. Create Backend Service
+Deploy as **SINGLE Node.js Web Service** combining both backend API and React frontend.
 
-**Service Settings:**
-- Name: `dsa-master-server`
-- Repository: `Omkar017-Trojan/DSA_Master`
-- Branch: `main`
-- Root Directory: `server`
-- Build Command: `cd server && npm install && npm run seed`
-- Start Command: `cd server && npm start`
+---
 
-**Environment Variables:**
+## 🔧 **Service Configuration**
+
+### **Create ONE Web Service:**
+
+1. **Go to**: https://dashboard.render.com/dashboard
+2. **Click**: "New" → "Web Service"
+3. **Connect**: Your GitHub repository `Omkar017-Trojan/DSA_Master`
+4. **Select Branch**: `main`
+
+### **Service Settings:**
+
+```
+Name: dsa-master
+Environment: Node
+Build Command: 
+  cd server && (cd ../client && npm ci && npm run build) && npm ci && npm run seed
+
+Start Command: 
+  cd server && npm start
+
+Plan: Free
+Auto Deploy: ✓ Yes
+Branch: main
+Root Directory: (leave blank)
+```
+
+### **Environment Variables:**
+
 ```
 NODE_ENV = production
 PORT = 10000
@@ -21,45 +42,63 @@ JWT_SECRET = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibm
 JWT_LIFETIME = 7d
 ```
 
-### 2. Create Frontend Service
+---
 
-**Service Settings:**
-- Name: `dsa-master-client`
-- Repository: `Omkar017-Trojan/DSA_Master`
-- Branch: `main`
-- Root Directory: `client`
-- Build Command: `cd client && npm install && npm run build`
-- Start Command: `npx serve -s dist -l 10001`
+## ✅ **What This Does:**
 
-**Environment Variables:**
-```
-VITE_API_URL = https://dsa-master-server.onrender.com
-```
-
-### 3. Live Deployment
-
-After deployment completes (5-10 minutes):
-
-**Frontend**: `https://dsa-master-client.onrender.com`
-**Backend**: `https://dsa-master-server.onrender.com`
-**Test User**: `test@example.com` / `password123`
+1. **Builds React app** → `client/dist/`
+2. **Starts Express server** on port 10000
+3. **Serves API routes** at `/api/*`
+4. **Serves React frontend** at `/`
+5. **Handles React Router** for client-side navigation
 
 ---
 
-## Local Development
+## 🌐 **Access Your App:**
 
-**Backend:**
-```bash
-cd server
-npm install
-npm run dev
-```
+After deployment completes (5-10 minutes):
 
-**Frontend:**
-```bash
-cd client
-npm install
-npm run dev
-```
+**Main URL**: `https://dsa-master.onrender.com`
 
-Visit: http://localhost:5173
+**API Endpoints:**
+- Health: `https://dsa-master.onrender.com/api/health`
+- Login: `https://dsa-master.onrender.com/api/auth/login`
+- Register: `https://dsa-master.onrender.com/api/auth/register`
+
+**Test User:**
+- Email: `test@example.com`
+- Password: `password123`
+
+---
+
+## 🧪 **Test Everything:**
+
+1. Visit: `https://dsa-master.onrender.com`
+2. Should load React app (no 404)
+3. Navigate to `/login` 
+4. Login with test credentials
+5. Try other routes: `/dashboard`, `/learn`, `/problems`
+
+---
+
+## ❌ **Delete Old Services**
+
+Before creating new unified service:
+
+1. Go to Render Dashboard
+2. Delete old services:
+   - `dsa-master-server`
+   - `dsa-master-client`
+   - Any other `gadamalak` or `birthday-app` services
+
+---
+
+## 📝 **What Happens on Each Request:**
+
+- `GET /api/auth/login` → Express handles → JSON response
+- `GET /dashboard` → Express serves `dist/index.html` → React Router handles client-side
+- `GET /` → Express serves `dist/index.html` → React app loads
+
+---
+
+## 🎉 **That's it!** One URL, everything works together!
