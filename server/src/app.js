@@ -1,25 +1,35 @@
+require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 
 const app = express();
 
-// ==================== MIDDLEWARE ====================
-// Middleware = code that runs BEFORE your route handlers
-
-// CORS middleware - allows your frontend (different port) to talk to this server
+// Middleware
 app.use(cors({
   origin: process.env.CLIENT_URL || 'http://localhost:5173',
   credentials: true
 }));
-
-// Body parser middleware - lets you read JSON from request bodies
-// Without this, req.body would be undefined
 app.use(express.json());
-
-// URL-encoded parser - for form data
 app.use(express.urlencoded({ extended: true }));
 
-// ==================== ROUTES ====================
+// Health check endpoint (add this early!)
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', message: 'Backend is running', timestamp: new Date().toISOString() });
+});
+
+// Root redirect
+app.get('/', (req, res) => {
+  res.json({ 
+    success: true, 
+    message: 'DSA Master API is running!',
+    endpoints: {
+      auth: '/api/auth/login, /api/auth/register',
+      health: '/api/health'
+    }
+  });
+});
+
+// Now safe to require routes (database will be connected via route handlers)
 const authRoutes = require('./routes/authRoutes');
 const problemRoutes = require('./routes/problemRoutes');
 const progressRoutes = require('./routes/progressRoutes');
@@ -31,11 +41,6 @@ const badgeRoutes = require('./routes/badgeRoutes');
 const conceptRoutes = require('./routes/conceptRoutes');
 const dailyChallengeRoutes = require('./routes/dailyChallengeRoutes');
 const cardRoutes = require('./routes/cardRoutes');
-
-// Health check
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', timestamp: new Date().toISOString() });
-});
 
 // API Routes
 app.use('/api/auth', authRoutes);
@@ -50,15 +55,15 @@ app.use('/api/concepts', conceptRoutes);
 app.use('/api/daily', dailyChallengeRoutes);
 app.use('/api/users', cardRoutes);
 
-// 404 handler - catches any request to undefined routes
+// 404 handler
 app.use((req, res) => {
   res.status(404).json({
     success: false,
-    message: `Route ${req.originalUrl} not found`
+    message: `Route ${req.path} not found`
   });
 });
 
-// Global error handler - catches any errors in routes
+// Error handler
 app.use((err, req, res, next) => {
   console.error('Error:', err.stack);
   res.status(500).json({
