@@ -1,6 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 
 const app = express();
 
@@ -29,7 +30,7 @@ app.get('/', (req, res) => {
   });
 });
 
-// Now safe to require routes (database will be connected via route handlers)
+// API Routes FIRST (before static file serving)
 const authRoutes = require('./routes/authRoutes');
 const problemRoutes = require('./routes/problemRoutes');
 const progressRoutes = require('./routes/progressRoutes');
@@ -42,7 +43,6 @@ const conceptRoutes = require('./routes/conceptRoutes');
 const dailyChallengeRoutes = require('./routes/dailyChallengeRoutes');
 const cardRoutes = require('./routes/cardRoutes');
 
-// API Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/problems', problemRoutes);
 app.use('/api/progress', progressRoutes);
@@ -55,11 +55,24 @@ app.use('/api/concepts', conceptRoutes);
 app.use('/api/daily', dailyChallengeRoutes);
 app.use('/api/users', cardRoutes);
 
-// 404 handler
+// *** CRITICAL: Serve React Frontend in Production ***
+const clientPath = path.join(__dirname, '../../client/dist');
+if (process.env.NODE_ENV === 'production') {
+  // Serve static React build files
+  app.use(express.static(clientPath));
+  
+  // All unmatched requests serve index.html (for React Router)
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(clientPath, 'index.html'));
+  });
+}
+
+// 404 handler (only reached in non-production or if files missing)
 app.use((req, res) => {
   res.status(404).json({
     success: false,
-    message: `Route ${req.path} not found`
+    message: `Route ${req.path} not found`,
+    note: 'Check if NODE_ENV is set to production for React frontend'
   });
 });
 
