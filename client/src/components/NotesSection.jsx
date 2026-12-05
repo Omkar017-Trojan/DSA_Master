@@ -58,21 +58,21 @@ export default function NotesSection({ problemId }) {
 
   if (loading) {
     return (
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-        <div className="h-20 bg-gray-100 rounded animate-pulse" />
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+        <div className="h-20 bg-gray-100 dark:bg-gray-700 rounded animate-pulse" />
       </div>
     );
   }
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg font-semibold">📝 My Notes</h2>
+        <h2 className="text-lg font-semibold text-gray-900 dark:text-white">📝 My Notes</h2>
         <div className="flex gap-2">
           {!editing && (
             <button
               onClick={() => setEditing(true)}
-              className="px-3 py-1 text-sm bg-indigo-50 text-indigo-600 rounded-lg hover:bg-indigo-100"
+              className="px-3 py-1 text-sm bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-900/50"
             >
               {note ? 'Edit' : '+ Add Note'}
             </button>
@@ -80,7 +80,7 @@ export default function NotesSection({ problemId }) {
           {note && !editing && (
             <button
               onClick={handleDelete}
-              className="px-3 py-1 text-sm bg-red-50 text-red-600 rounded-lg hover:bg-red-100"
+              className="px-3 py-1 text-sm bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/50"
             >
               Delete
             </button>
@@ -94,7 +94,7 @@ export default function NotesSection({ problemId }) {
             value={content}
             onChange={(e) => setContent(e.target.value)}
             placeholder="Write your notes, insights, or approach here..."
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg h-32 resize-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+            className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg h-32 resize-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
             autoFocus
           />
           <div className="flex gap-2 mt-2">
@@ -110,7 +110,7 @@ export default function NotesSection({ problemId }) {
                 setEditing(false);
                 setContent(note?.content || '');
               }}
-              className="px-4 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-50"
+              className="px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg text-sm hover:bg-gray-50 dark:hover:bg-gray-700"
             >
               Cancel
             </button>
@@ -118,13 +118,13 @@ export default function NotesSection({ problemId }) {
         </div>
       ) : note ? (
         <div>
-          <p className="text-gray-700 whitespace-pre-wrap text-sm">{note.content}</p>
-          <p className="text-xs text-gray-400 mt-3">
+          <p className="text-gray-700 dark:text-gray-300 whitespace-pre-wrap text-sm">{note.content}</p>
+          <p className="text-xs text-gray-400 dark:text-gray-500 mt-3">
             Last updated: {new Date(note.updatedAt).toLocaleDateString()}
           </p>
         </div>
       ) : (
-        <p className="text-gray-400 text-sm">No notes yet. Click "Add Note" to get started.</p>
+        <p className="text-gray-400 dark:text-gray-500 text-sm">No notes yet. Click "Add Note" to get started.</p>
       )}
     </div>
   );

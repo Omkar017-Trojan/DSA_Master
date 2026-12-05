@@ -46,12 +46,12 @@ export default function DailyChallengeHistoryPage() {
   if (loading && challenges.length === 0) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-8">
-        <h1 className="text-2xl font-bold mb-6">Daily Challenge History</h1>
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Daily Challenge History</h1>
         <div className="space-y-4">
           {[...Array(7)].map((_, i) => (
-            <div key={i} className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 animate-pulse">
-              <div className="h-5 bg-gray-200 rounded mb-2" />
-              <div className="h-4 bg-gray-200 rounded w-1/3" />
+            <div key={i} className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 animate-pulse">
+              <div className="h-5 bg-gray-200 dark:bg-gray-700 rounded mb-2" />
+              <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/3" />
             </div>
           ))}
         </div>
@@ -61,23 +61,23 @@ export default function DailyChallengeHistoryPage() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
-      <h1 className="text-2xl font-bold mb-6">Daily Challenge History</h1>
+      <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Daily Challenge History</h1>
 
       {challenges.length === 0 ? (
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-8 text-center">
-          <p className="text-gray-500">No challenges recorded yet. Start solving today's challenge!</p>
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-8 text-center">
+          <p className="text-gray-500 dark:text-gray-400">No challenges recorded yet. Start solving today's challenge!</p>
         </div>
       ) : (
         <div className="space-y-3">
           {challenges.map((c) => (
             <div
               key={c._id}
-              className={`bg-white rounded-xl shadow-sm border border-gray-100 p-4 ${
-                isToday(c.date) ? 'border-indigo-500 bg-indigo-50' : ''
+              className={`bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 ${
+                isToday(c.date) ? 'border-indigo-500 dark:border-indigo-400 bg-indigo-50 dark:bg-indigo-900/20' : ''
               }`}
             >
               <div className="flex justify-between items-start mb-2">
-                <h3 className="font-medium text-gray-900">
+                <h3 className="font-medium text-gray-900 dark:text-white">
                   {isToday(c.date) ? "Today's Challenge" : formatDate(c.date)}
                 </h3>
                 <span
@@ -94,18 +94,18 @@ export default function DailyChallengeHistoryPage() {
                 <>
                   <Link
                     to={`/problems/${c.problem.slug}`}
-                    className="text-indigo-600 hover:underline text-sm"
+                    className="text-indigo-600 dark:text-indigo-400 hover:underline text-sm"
                   >
                     {c.problem.title}
                   </Link>
-                  <p className="text-xs text-gray-500 mt-1 line-clamp-2">
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 line-clamp-2">
                     {c.problem.description}
                   </p>
                   <div className="flex gap-2 mt-2">
-                    <span className="text-xs bg-gray-100 px-2 py-0.5 rounded">
+                    <span className="text-xs bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-2 py-0.5 rounded capitalize">
                       {c.problem.difficulty}
                     </span>
-                    <span className="text-xs bg-gray-100 px-2 py-0.5 rounded">
+                    <span className="text-xs bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-2 py-0.5 rounded capitalize">
                       {c.problem.topic}
                     </span>
                   </div>

@@ -78,7 +78,7 @@ export default function QuizPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="w-8 h-8 border-4 border-gray-200 border-t-indigo-600 rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-gray-200 dark:border-gray-700 border-t-indigo-600 rounded-full animate-spin" />
       </div>
     );
   }
@@ -86,8 +86,8 @@ export default function QuizPage() {
   if (!questions.length) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-8 text-center">
-        <p className="text-gray-500 mb-4">No quiz available for this concept.</p>
-        <Link to={`/learn/${topic}/${conceptId}`} className="text-indigo-600 hover:underline">
+        <p className="text-gray-500 dark:text-gray-400 mb-4">No quiz available for this concept.</p>
+        <Link to={`/learn/${topic}/${conceptId}`} className="text-indigo-600 dark:text-indigo-400 hover:underline">
           ← Back to lesson
         </Link>
       </div>
@@ -102,44 +102,44 @@ export default function QuizPage() {
     return (
       <div className="max-w-3xl mx-auto px-4 py-8">
         {/* Score card */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-8 text-center mb-6">
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-8 text-center mb-6">
           <div
             className={`w-24 h-24 rounded-full mx-auto flex items-center justify-center text-3xl font-bold mb-4 ${
-              passed ? 'bg-green-100 text-green-600' : 'bg-yellow-100 text-yellow-600'
+              passed ? 'bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400' : 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-400'
             }`}
           >
             {percentage}%
           </div>
-          <h1 className="text-2xl font-bold mb-1">
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-1">
             {percentage === 100 ? '🏆 Perfect Score!' : passed ? '✅ Great Job!' : '📚 Keep Practicing!'}
           </h1>
-          <p className="text-gray-500">
+          <p className="text-gray-500 dark:text-gray-400">
             You got <strong>{result.correct}</strong> out of <strong>{result.total}</strong> correct
           </p>
-          <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-indigo-50 text-indigo-700 rounded-lg font-medium">
+          <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-lg font-medium">
             ⭐ +{result.xpEarned} XP
           </div>
           {result.leveledUp && (
-            <p className="mt-3 text-green-600 font-medium">🚀 Leveled up to Level {result.newLevel}!</p>
+            <p className="mt-3 text-green-600 dark:text-green-400 font-medium">🚀 Leveled up to Level {result.newLevel}!</p>
           )}
         </div>
 
         {/* Question review */}
         <div className="space-y-4 mb-6">
-          <h2 className="text-lg font-semibold">Question Review</h2>
+          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Question Review</h2>
           {questions.map((q, i) => {
             const r = result.results[i];
             const userAnswer = answers[i];
             return (
               <div
                 key={i}
-                className={`bg-white rounded-xl shadow-sm border p-5 ${
-                  r.correct ? 'border-green-200' : 'border-red-200'
+                className={`bg-white dark:bg-gray-800 rounded-xl shadow-sm border p-5 ${
+                  r.correct ? 'border-green-200 dark:border-green-800' : 'border-red-200 dark:border-red-800'
                 }`}
               >
                 <div className="flex items-start justify-between gap-3 mb-3">
-                  <p className="font-medium flex-1">
-                    <span className="text-gray-400 mr-2">Q{i + 1}.</span>
+                  <p className="font-medium text-gray-900 dark:text-white flex-1">
+                    <span className="text-gray-400 dark:text-gray-500 mr-2">Q{i + 1}.</span>
                     {q.question}
                   </p>
                   <span className={`text-lg flex-shrink-0 ${r.correct ? 'text-green-500' : 'text-red-500'}`}>
@@ -155,14 +155,14 @@ export default function QuizPage() {
 
                 <div className="text-sm space-y-1">
                   {!r.correct && (
-                    <p className="text-red-600">
+                    <p className="text-red-600 dark:text-red-400">
                       Your answer: <span className="font-mono">{userAnswer || '(blank)'}</span>
                     </p>
                   )}
-                  <p className="text-green-600">
+                  <p className="text-green-600 dark:text-green-400">
                     Correct answer: <span className="font-mono font-medium">{r.correctAnswer}</span>
                   </p>
-                  <p className="text-gray-500 mt-2">💡 {r.explanation}</p>
+                  <p className="text-gray-500 dark:text-gray-400 mt-2">💡 {r.explanation}</p>
                 </div>
               </div>
             );
@@ -179,13 +179,13 @@ export default function QuizPage() {
           </button>
           <Link
             to={`/learn/${topic}/${conceptId}`}
-            className="px-6 py-3 bg-white border border-gray-200 text-gray-700 rounded-lg font-medium hover:bg-gray-50"
+            className="px-6 py-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 rounded-lg font-medium hover:bg-gray-50 dark:hover:bg-gray-700"
           >
             ← Back to Lesson
           </Link>
           <Link
             to="/learn"
-            className="px-6 py-3 bg-white border border-gray-200 text-gray-700 rounded-lg font-medium hover:bg-gray-50"
+            className="px-6 py-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 rounded-lg font-medium hover:bg-gray-50 dark:hover:bg-gray-700"
           >
             📚 All Topics
           </Link>
@@ -203,17 +203,17 @@ export default function QuizPage() {
     <div className="max-w-3xl mx-auto px-4 py-8">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
-        <Link to={`/learn/${topic}/${conceptId}`} className="text-gray-500 hover:text-gray-700">
+        <Link to={`/learn/${topic}/${conceptId}`} className="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200">
           ← Back to lesson
         </Link>
-        <span className="text-sm text-gray-500">
+        <span className="text-sm text-gray-500 dark:text-gray-400">
           {answeredCount}/{questions.length} answered
         </span>
       </div>
 
       <div className="mb-6">
-        <h1 className="text-2xl font-bold">📝 {concept?.title} Quiz</h1>
-        <div className="w-full bg-gray-200 rounded-full h-2 mt-4">
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">📝 {concept?.title} Quiz</h1>
+        <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 mt-4">
           <div
             className="bg-indigo-600 h-2 rounded-full transition-all"
             style={{ width: `${((current + 1) / questions.length) * 100}%` }}
@@ -222,21 +222,21 @@ export default function QuizPage() {
       </div>
 
       {/* Question card */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-6">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 mb-6">
         <div className="flex items-center gap-2 mb-3">
-          <span className="text-xs font-medium px-2 py-1 rounded bg-indigo-50 text-indigo-600">
+          <span className="text-xs font-medium px-2 py-1 rounded bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400">
             Question {current + 1} of {questions.length}
           </span>
           <span
             className={`text-xs font-medium px-2 py-1 rounded ${
-              q.type === 'mcq' ? 'bg-purple-50 text-purple-600' : 'bg-orange-50 text-orange-600'
+              q.type === 'mcq' ? 'bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400' : 'bg-orange-50 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400'
             }`}
           >
             {q.type === 'mcq' ? 'Multiple Choice' : 'Write the Output'}
           </span>
         </div>
 
-        <p className="font-medium text-gray-900 mb-4">{q.question}</p>
+        <p className="font-medium text-gray-900 dark:text-white mb-4">{q.question}</p>
 
         {q.codeSnippet && (
           <pre className="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm font-mono leading-relaxed mb-4">
@@ -252,8 +252,8 @@ export default function QuizPage() {
                 key={i}
                 className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-colors ${
                   answers[current] === opt
-                    ? 'border-indigo-500 bg-indigo-50'
-                    : 'border-gray-200 hover:border-gray-300'
+                    ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/30'
+                    : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
                 }`}
               >
                 <input
@@ -263,7 +263,7 @@ export default function QuizPage() {
                   onChange={() => setAnswer(current, opt)}
                   className="accent-indigo-600"
                 />
-                <span className="text-sm text-gray-700">{opt}</span>
+                <span className="text-sm text-gray-700 dark:text-gray-200">{opt}</span>
               </label>
             ))}
           </div>
@@ -277,9 +277,9 @@ export default function QuizPage() {
               value={answers[current]}
               onChange={(e) => setAnswer(current, e.target.value)}
               placeholder="Type your answer..."
-              className="w-full px-4 py-3 border border-gray-200 rounded-lg font-mono text-sm focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+              className="w-full px-4 py-3 border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg font-mono text-sm focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:focus:ring-indigo-900"
             />
-            <p className="text-xs text-gray-400 mt-2">
+            <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">
               Tip: match the expected format exactly (e.g. <code className="font-mono">[1, 2, 3]</code>, <code className="font-mono">O(n)</code>, <code className="font-mono">true</code>)
             </p>
           </div>
@@ -291,7 +291,7 @@ export default function QuizPage() {
         <button
           onClick={() => setCurrent((c) => Math.max(0, c - 1))}
           disabled={current === 0}
-          className="px-5 py-2.5 bg-white border border-gray-200 text-gray-700 rounded-lg font-medium hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed"
+          className="px-5 py-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 rounded-lg font-medium hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed"
         >
           ← Previous
         </button>
@@ -324,8 +324,8 @@ export default function QuizPage() {
               i === current
                 ? 'bg-indigo-600 text-white'
                 : answers[i].trim()
-                ? 'bg-green-100 text-green-700'
-                : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
+                ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400'
+                : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-600'
             }`}
           >
             {i + 1}

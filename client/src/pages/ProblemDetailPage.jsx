@@ -95,65 +95,65 @@ export default function ProblemDetailPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="w-8 h-8 border-4 border-gray-200 border-t-indigo-600 rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-gray-200 dark:border-gray-700 border-t-indigo-600 rounded-full animate-spin" />
       </div>
     );
   }
 
   if (!problem) {
-    return <div className="p-8 text-center">Problem not found</div>;
+    return <div className="p-8 text-center text-gray-700 dark:text-gray-300">Problem not found</div>;
   }
 
   const difficultyColors = {
-    easy: 'bg-green-100 text-green-700',
-    medium: 'bg-yellow-100 text-yellow-700',
-    hard: 'bg-red-100 text-red-700'
+    easy: 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400',
+    medium: 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400',
+    hard: 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400'
   };
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
-        <Link to="/problems" className="text-gray-500 hover:text-gray-700">
+        <Link to="/problems" className="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200">
           ← Back to Problems
         </Link>
         {progress?.status && (
-          <span className="px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-700">
+          <span className="px-3 py-1 rounded-full text-sm font-medium bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">
             {progress.status === 'solved' ? '✅ Solved' : progress.status}
           </span>
         )}
       </div>
 
       {/* Title & Meta */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-6">
-        <h1 className="text-2xl font-bold mb-2">{problem.title}</h1>
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 mb-6">
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">{problem.title}</h1>
         <div className="flex gap-2">
           <span className={`px-2 py-1 rounded text-xs font-medium capitalize ${difficultyColors[problem.difficulty]}`}>
             {problem.difficulty}
           </span>
-          <span className="px-2 py-1 rounded text-xs font-medium bg-gray-100 text-gray-700 capitalize">
+          <span className="px-2 py-1 rounded text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 capitalize">
             {problem.topic.replace(/-/g, ' ')}
           </span>
         </div>
       </div>
 
       {/* Description */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-6">
-        <h2 className="text-lg font-semibold mb-4">Description</h2>
-        <p className="text-gray-700 whitespace-pre-wrap">{problem.description}</p>
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 mb-6">
+        <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Description</h2>
+        <p className="text-gray-700 dark:text-gray-300 whitespace-pre-wrap">{problem.description}</p>
       </div>
 
       {/* Test Cases */}
       {problem.testCases?.length > 0 && (
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-6">
-          <h2 className="text-lg font-semibold mb-4">Examples</h2>
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 mb-6">
+          <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Examples</h2>
           <div className="space-y-4">
             {problem.testCases.map((tc, i) => (
-              <div key={i} className="bg-gray-50 rounded-lg p-4 font-mono text-sm">
-                <p><span className="text-gray-500">Input: </span>{tc.input}</p>
-                <p><span className="text-gray-500">Output: </span>{tc.output}</p>
+              <div key={i} className="bg-gray-50 dark:bg-gray-700/50 text-gray-800 dark:text-gray-200 rounded-lg p-4 font-mono text-sm">
+                <p><span className="text-gray-500 dark:text-gray-400">Input: </span>{tc.input}</p>
+                <p><span className="text-gray-500 dark:text-gray-400">Output: </span>{tc.output}</p>
                 {tc.explanation && (
-                  <p className="text-gray-500 mt-1 text-xs">Explanation: {tc.explanation}</p>
+                  <p className="text-gray-500 dark:text-gray-400 mt-1 text-xs">Explanation: {tc.explanation}</p>
                 )}
               </div>
             ))}
@@ -173,7 +173,7 @@ export default function ProblemDetailPage() {
 
       {/* Code Editor (Conditional) */}
       {showEditor && (
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-6">
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 mb-6">
           <CodeEditor
             problemTitle={problem.title}
             language="python"
@@ -186,8 +186,8 @@ export default function ProblemDetailPage() {
       )}
 
       {/* Actions */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-6">
-        <h2 className="text-lg font-semibold mb-4">Actions</h2>
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 mb-6">
+        <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Actions</h2>
         <div className="flex flex-wrap gap-4">
           <button
             onClick={() => updateStatus('attempted')}

@@ -61,34 +61,34 @@ export default function StreakCalendar() {
   }
 
   const getIntensity = (count) => {
-    if (count === 0) return 'bg-gray-100';
-    if (count <= 2) return 'bg-green-200';
-    if (count <= 4) return 'bg-green-400';
-    if (count <= 6) return 'bg-green-500';
-    return 'bg-green-600';
+    if (count === 0) return 'bg-gray-100 dark:bg-gray-700';
+    if (count <= 2) return 'bg-green-200 dark:bg-green-900/60';
+    if (count <= 4) return 'bg-green-400 dark:bg-green-700';
+    if (count <= 6) return 'bg-green-500 dark:bg-green-600';
+    return 'bg-green-600 dark:bg-green-500';
   };
 
   const dayLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
   if (loading) {
     return (
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-        <div className="h-32 bg-gray-100 rounded animate-pulse" />
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+        <div className="h-32 bg-gray-100 dark:bg-gray-700 rounded animate-pulse" />
       </div>
     );
   }
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg font-semibold">📅 Activity Heatmap</h2>
-        <div className="flex items-center gap-1 text-xs text-gray-500">
+        <h2 className="text-lg font-semibold text-gray-900 dark:text-white">📅 Activity Heatmap</h2>
+        <div className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
           <span>Less</span>
-          <div className="w-3 h-3 bg-gray-100 rounded-sm" />
-          <div className="w-3 h-3 bg-green-200 rounded-sm" />
-          <div className="w-3 h-3 bg-green-400 rounded-sm" />
-          <div className="w-3 h-3 bg-green-500 rounded-sm" />
-          <div className="w-3 h-3 bg-green-600 rounded-sm" />
+          <div className="w-3 h-3 bg-gray-100 dark:bg-gray-700 rounded-sm" />
+          <div className="w-3 h-3 bg-green-200 dark:bg-green-900/60 rounded-sm" />
+          <div className="w-3 h-3 bg-green-400 dark:bg-green-700 rounded-sm" />
+          <div className="w-3 h-3 bg-green-500 dark:bg-green-600 rounded-sm" />
+          <div className="w-3 h-3 bg-green-600 dark:bg-green-500 rounded-sm" />
           <span>More</span>
         </div>
       </div>
@@ -111,7 +111,7 @@ export default function StreakCalendar() {
                 <div
                   key={dayIdx}
                   className={`w-4 h-4 rounded-sm cursor-pointer transition-all hover:ring-1 hover:ring-gray-400 ${
-                    day.isFuture ? 'bg-white border border-gray-100' : getIntensity(day.count)
+                    day.isFuture ? 'bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700' : getIntensity(day.count)
                   } ${day.isToday ? 'ring-2 ring-indigo-500' : ''}`}
                   onMouseEnter={(e) => {
                     const rect = e.target.getBoundingClientRect();

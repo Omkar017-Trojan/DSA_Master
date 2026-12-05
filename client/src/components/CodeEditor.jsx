@@ -137,7 +137,7 @@ export default function CodeEditor({
               setCode(template);
             }}
             disabled={readOnly || isRunning}
-            className="px-3 py-1 text-sm border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-indigo-500"
+            className="px-3 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500"
           >
             {Object.entries(availableLanguages).map(([value, label]) => (
               <option key={value} value={value}>{label}</option>
@@ -162,7 +162,7 @@ export default function CodeEditor({
         </div>
 
         {/* Monaco Editor */}
-        <div className="border border-gray-200 rounded-lg overflow-hidden">
+        <div className="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
           <Editor
             height="400px"
             defaultLanguage={language}
@@ -187,20 +187,20 @@ export default function CodeEditor({
 
       {/* Output / Test Cases Panel */}
       <div className="flex-1">
-        <h3 className="font-bold text-lg mb-3">Test Results</h3>
+        <h3 className="font-bold text-lg mb-3 text-gray-900 dark:text-white">Test Results</h3>
         
         {/* Test Cases List */}
         {testCases && testCases.length > 0 && (
           <div className="mb-4">
-            <h4 className="text-sm font-medium text-gray-600 mb-2">Test Cases</h4>
+            <h4 className="text-sm font-medium text-gray-600 dark:text-gray-300 mb-2">Test Cases</h4>
             {testCases.slice(0, 3).map((tc, idx) => (
-              <div key={idx} className="bg-gray-50 rounded-lg p-3 mb-2 font-mono text-sm">
-                <span className="text-gray-500">Input:</span> {JSON.stringify(tc.input)}
+              <div key={idx} className="bg-gray-50 dark:bg-gray-700/50 text-gray-800 dark:text-gray-200 rounded-lg p-3 mb-2 font-mono text-sm">
+                <span className="text-gray-500 dark:text-gray-400">Input:</span> {JSON.stringify(tc.input)}
                 <br />
-                <span className="text-gray-500">Output:</span> {JSON.stringify(tc.output)}
+                <span className="text-gray-500 dark:text-gray-400">Output:</span> {JSON.stringify(tc.output)}
                 {tc.explanation && (
-                  <div className="text-gray-500 mt-1 text-xs">
-                    <span className="text-gray-500">Explanation:</span> {tc.explanation}
+                  <div className="text-gray-500 dark:text-gray-400 mt-1 text-xs">
+                    <span className="text-gray-500 dark:text-gray-400">Explanation:</span> {tc.explanation}
                   </div>
                 )}
               </div>
@@ -209,28 +209,28 @@ export default function CodeEditor({
         )}
 
         {/* Output Display */}
-        <div className="bg-gray-50 rounded-lg p-3">
+        <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-3">
           <div className="flex justify-between items-center mb-2">
-            <span className="text-xs text-gray-500">Output</span>
+            <span className="text-xs text-gray-500 dark:text-gray-400">Output</span>
             {result !== null && (
               <span className={`text-xs font-medium ${
-                result?.success ? 'text-green-600' : 'text-red-600'
+                result?.success ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'
               }`}>
                 {result?.success ? '✓ Passed' : '✗ Failed'}
               </span>
             )}
           </div>
-          <pre className="font-mono text-sm text-gray-800 whitespace-pre-wrap break-all">
+          <pre className="font-mono text-sm text-gray-800 dark:text-gray-200 whitespace-pre-wrap break-all">
             {output || 'Run the code to see output...'}
           </pre>
         </div>
 
         {/* Solution Notes */}
         {result?.success && (
-          <div className="mt-4 p-3 bg-green-50 rounded-lg">
+          <div className="mt-4 p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
             <div className="flex items-center gap-2">
-              <span className="text-green-600">✓</span>
-              <span className="text-sm text-green-800">All test cases passed!</span>
+              <span className="text-green-600 dark:text-green-400">✓</span>
+              <span className="text-sm text-green-800 dark:text-green-300">All test cases passed!</span>
             </div>
           </div>
         )}

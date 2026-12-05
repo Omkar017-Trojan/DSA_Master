@@ -54,9 +54,9 @@ export default function ShareCard() {
 
   if (loading) {
     return (
-      <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-6 animate-pulse">
-        <div className="h-6 bg-gray-200 rounded mb-4" />
-        <div className="aspect-[1.91/1] bg-gray-200 rounded mb-4" />
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 p-6 animate-pulse">
+        <div className="h-6 bg-gray-200 dark:bg-gray-700 rounded mb-4" />
+        <div className="aspect-[1.91/1] bg-gray-200 dark:bg-gray-700 rounded mb-4" />
       </div>
     );
   }
@@ -66,7 +66,7 @@ export default function ShareCard() {
 
   return (
     <div className="space-y-4">
-      <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
+      <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-gray-900 dark:text-white">
         <span className="text-2xl">📊</span> Share Your Progress
       </h3>
 
@@ -149,14 +149,14 @@ export default function ShareCard() {
         </button>
         <Link
           to="/leaderboard"
-          className="px-4 py-2.5 bg-white text-gray-700 rounded-xl font-semibold border border-gray-200 hover:bg-gray-50 text-center text-sm"
+          className="px-4 py-2.5 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 rounded-xl font-semibold border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 text-center text-sm"
         >
           View Leaderboard
         </Link>
       </div>
 
       {/* Social Sharing Instructions */}
-      <div className="text-xs text-gray-500 text-center">
+      <div className="text-xs text-gray-500 dark:text-gray-400 text-center">
         Use the share button to post your progress to Instagram, LinkedIn, or Twitter!
       </div>
     </div>
